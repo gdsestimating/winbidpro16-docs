@@ -1,0 +1,71 @@
+---
+title: Account & Team Settings
+sidebar_position: 5
+--- 
+
+## User Settings
+
+You can find individual user settings for WinBidPro under `Settings`>`Editor Settings`. This window is split up into a 3 tabs -- `Editor`, `Appearance`, and `Beta`.
+
+### Editor
+Covers different preferences for the application -- things like measurement formats and what sort of message pop-ups you want to see or not see.
+
+### Appearance
+Let you set your default appearance for light and dark mode when your log in. 
+
+You can also toggle between these in the main window by using the <img src="/screenshots/interface/toolbar-theme.png"/> theme button in the top right.
+
+### Beta 
+Toggle features that are being tested before they are added to the application. Any beta features in the app are marked with a `β` beta character.
+
+:::caution
+    While we appreciate any testing and feedback regarding beta features, please understand that these features are not in production yet and may be unstable. 
+    
+    Toggling these settings on means you might run into crashes or other issues while using these features. Proceed at your own risk.
+:::
+
+---
+
+## Team Settings
+
+Members of your company are part of a team. A team shares catalogs, jobs, labor rules, etc. They also share a few settings that can be changed from `Settings`>`Team Editor Settings` in the main menu.
+
+:::info
+    For details on setting up your team's permissions, see the [Account Management](./account.mdx) page.
+:::
+
+### Cut List Optimizer Settings
+* `Order Stock Cuts From` - Sets the order of stock cuts in the cut list report and export. Options include:
+    * `Longest to Shortest`
+    * `Shortest to Longest`
+
+### New Job Defaults
+* `Saw Blade Thickness` - Measured in inches with a 1/8" default. Sets the default blade kerf used by the stock optimizer accounting for material lost per cut. 
+
+<br />
+
+* `Add Rake Drop` - Measured in inches with a 0" default. Adds extra length to cut list items that are raked.
+* `Add Arch Drop` - Measured in inches with a 0" default. Adds extra length to cut list items that are arched.
+
+<br />
+
+* `Door Frame Filler Rule` - Sets the default for door frame fillers when a door frame meets a bulkhead (knee wall, raised sill). Copied onto each new job. Options include:
+    * `Use Door Frame (Legacy) Setting` - Uses each door frame's Bulkhead Filler setting.
+
+    * `Continue Side Lite Filler`
+    * `Use Flat Filler Along Walls`
+    * `Use Framing System Setting` - Uses the Bulkhead Filler from the framing system configuration.
+
+### Door Handing
+* `Handing Convention` - Sets how door operation is called out. Options include:
+
+    * `Hang & Swing (LHO/RHO/LHI/RHI)` - ex: RHI - Right Hand In, LHO - Left Hand Out
+
+    * `Door Handing (LHR/RHR/LH/RH)` - ex: LH - Left Hand, RHR - Right Hand Reverse
+    * `Hinge Handing (HLSO/HRSO/HLSI/HRSI)` - ex: HLSO - Hinge Left Swing Out, HRSI - Hinge Right Swing In
+
+---
+
+## Team Links
+
+Team links allows you to share jobs with other teams. You can find more details on the [Sharing Jobs](../features-and-tips/sharing-jobs.mdx) page.
