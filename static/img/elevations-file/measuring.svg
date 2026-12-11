@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <title>How the elevations file measures bays, horizontals, knee walls, and a rake</title>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#9aa0a6" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="430" fill="#ffffff"/>
+  <text x="20" y="26" fill="#444">Every length is in the file's units. Bays count from 1 at the left. Heights are measured up from the bottom of the rough opening.</text>
+
+  <!-- SF1: bays [36, 72, 36], full horizontal at 96, partial horizontal at 42 in bays 1 and 3 -->
+  <rect x="70" y="110" width="288" height="240" fill="#eef4fb" stroke="#4a4f57" stroke-width="5"/>
+  <g stroke="#4a4f57" stroke-width="5">
+    <line x1="142" y1="110" x2="142" y2="350"/>
+    <line x1="286" y1="110" x2="286" y2="350"/>
+    <line x1="70" y1="158" x2="358" y2="158"/>
+    <line x1="70" y1="266" x2="142" y2="266"/>
+    <line x1="286" y1="266" x2="358" y2="266"/>
+  </g>
+  <g fill="#8a9099" font-size="12" text-anchor="middle">
+    <text x="106" y="338">1</text>
+    <text x="214" y="338">2</text>
+    <text x="322" y="338">3</text>
+  </g>
+  <g stroke="#1a5fb4" stroke-width="1">
+    <line x1="70" y1="92" x2="358" y2="92"/>
+    <line x1="70" y1="86" x2="70" y2="98"/>
+    <line x1="142" y1="86" x2="142" y2="98"/>
+    <line x1="286" y1="86" x2="286" y2="98"/>
+    <line x1="358" y1="86" x2="358" y2="98"/>
+    <line x1="50" y1="158" x2="50" y2="350"/>
+    <line x1="44" y1="158" x2="56" y2="158"/>
+    <line x1="44" y1="350" x2="56" y2="350"/>
+    <line x1="30" y1="266" x2="30" y2="350"/>
+    <line x1="24" y1="266" x2="36" y2="266"/>
+    <line x1="24" y1="350" x2="36" y2="350"/>
+  </g>
+  <g fill="#1a5fb4" text-anchor="middle">
+    <text x="106" y="84">36</text>
+    <text x="214" y="84">72</text>
+    <text x="322" y="84">36</text>
+    <text x="214" y="62">bays, centerline to centerline</text>
+  </g>
+  <g fill="#1a5fb4" text-anchor="end">
+    <text x="47" y="254">96</text>
+    <text x="27" y="312">42</text>
+  </g>
+  <text x="214" y="380" fill="#222" text-anchor="middle">SF1: width 144, height 120</text>
+  <text x="214" y="400" fill="#222" text-anchor="middle">horizontals at 96 (every bay) and 42 (bays 1 and 3),</text>
+  <text x="214" y="418" fill="#222" text-anchor="middle">each measured to its centerline</text>
+
+  <!-- SF2: panels 2, knee wall under bay 2 at 18, rake from 120 at the left to 100 at the right -->
+  <rect x="656" y="314" width="96" height="36" fill="url(#hatch)" stroke="#9aa0a6" stroke-width="1"/>
+  <polygon points="560,350 656,350 656,314 752,314 752,150 560,110" fill="#eef4fb" stroke="#4a4f57" stroke-width="5" stroke-linejoin="miter"/>
+  <line x1="656" y1="130" x2="656" y2="350" stroke="#4a4f57" stroke-width="5"/>
+  <g fill="#8a9099" font-size="12" text-anchor="middle">
+    <text x="608" y="338">1</text>
+    <text x="704" y="302">2</text>
+  </g>
+  <g stroke="#1a5fb4" stroke-width="1">
+    <line x1="540" y1="110" x2="540" y2="350"/>
+    <line x1="534" y1="110" x2="546" y2="110"/>
+    <line x1="534" y1="350" x2="546" y2="350"/>
+    <line x1="772" y1="150" x2="772" y2="350"/>
+    <line x1="766" y1="150" x2="778" y2="150"/>
+    <line x1="766" y1="350" x2="778" y2="350"/>
+    <line x1="800" y1="314" x2="800" y2="350"/>
+    <line x1="794" y1="314" x2="806" y2="314"/>
+    <line x1="794" y1="350" x2="806" y2="350"/>
+  </g>
+  <g fill="#1a5fb4">
+    <text x="534" y="234" text-anchor="end">120</text>
+    <text x="778" y="254">100</text>
+    <text x="808" y="337">18</text>
+    <text x="656" y="84" text-anchor="middle">rake: leftHeight 120, rightHeight 100</text>
+  </g>
+  <text x="656" y="380" fill="#222" text-anchor="middle">SF2: width 96, height 120, panels 2</text>
+  <text x="656" y="400" fill="#222" text-anchor="middle">knee wall under bay 2, height 18 to its top</text>
+</svg>

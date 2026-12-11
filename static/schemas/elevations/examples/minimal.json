@@ -1,0 +1,8 @@
+{
+  "format": "winbidpro-elevations",
+  "version": "1.0",
+  "units": "inches",
+  "elevations": [
+    { "mark": "A", "width": 48, "height": 84 }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.winbidpro.com/schemas/elevations/v1.json",
+  "title": "WinBidPro elevations file",
+  "description": "Storefront and curtain wall elevations for WinBidPro's Bulk Elevation Import, version 1.x. The file describes shapes and quantities only. Framing system, finish, and labor are chosen in WinBidPro after the file loads.",
+  "type": "object",
+  "required": ["format", "version", "units", "elevations"],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "winbidpro-elevations"
+    },
+    "version": {
+      "description": "Major.minor. Every 1.x file loads in any WinBidPro that reads version 1. A newer minor can only add optional properties.",
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "units": {
+      "description": "The unit of every length in the file.",
+      "enum": ["inches", "millimeters"]
+    },
+    "source": {
+      "description": "The program that wrote the file. Shown when the file loads.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "version": { "type": "string", "maxLength": 100 }
+      }
+    },
+    "elevations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": { "$ref": "#/$defs/elevation" }
+    }
+  },
+  "$defs": {
+    "length": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "bayNumbers": {
+      "description": "Bays numbered from 1 at the left.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "integer", "minimum": 1, "maximum": 200 }
+    },
+    "elevation": {
+      "type": "object",
+      "required": ["mark", "width", "height"],
+      "properties": {
+        "mark": {
+          "description": "Unique in the file, ignoring case.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 400,
+          "default": 1
+        },
+        "width": {
+          "description": "Rough opening width.",
+          "$ref": "#/$defs/length"
+        },
+        "height": {
+          "description": "Rough opening height.",
+          "$ref": "#/$defs/length"
+        },
+        "panels": {
+          "description": "Number of equal bays. Leave it out when bays gives the widths; if both are present they must agree.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "default": 1
+        },
+        "bays": {
+          "description": "Bay widths from left to right, measured between vertical centerlines. The first and last bay run to the rough opening edge. They must add up to width within 1/16 inch.",
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": { "$ref": "#/$defs/length" }
+        },
+        "intermediateHorizontals": {
+          "description": "Number of full-width horizontals, spaced equally by WinBidPro. Do not combine with horizontals.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50,
+          "default": 0
+        },
+        "horizontals": {
+          "description": "Horizontals at given heights. Do not combine with intermediateHorizontals.",
+          "type": "array",
+          "maxItems": 50,
+          "items": { "$ref": "#/$defs/horizontal" }
+        },
+        "kneeWalls": {
+          "description": "Bays that sit on a knee wall, raising their sill.",
+          "type": "array",
+          "maxItems": 200,
+          "items": { "$ref": "#/$defs/kneeWall" }
+        },
+        "rake": {
+          "$ref": "#/$defs/rake"
+        }
+      }
+    },
+    "horizontal": {
+      "type": "object",
+      "required": ["height"],
+      "properties": {
+        "height": {
+          "description": "Centerline height above the bottom of the rough opening. Must be below the elevation height.",
+          "$ref": "#/$defs/length"
+        },
+        "bays": {
+          "description": "Bays the horizontal crosses. Leave it out to cross every bay.",
+          "$ref": "#/$defs/bayNumbers"
+        }
+      }
+    },
+    "kneeWall": {
+      "type": "object",
+      "required": ["height", "bays"],
+      "properties": {
+        "height": {
+          "description": "Top of the knee wall above the bottom of the rough opening. Must be below the elevation height.",
+          "$ref": "#/$defs/length"
+        },
+        "bays": {
+          "description": "Bays on this knee wall. A bay can be on only one knee wall.",
+          "$ref": "#/$defs/bayNumbers"
+        }
+      }
+    },
+    "rake": {
+      "description": "A straight sloped top edge across the full width. The higher side must equal the elevation height.",
+      "type": "object",
+      "required": ["leftHeight", "rightHeight"],
+      "properties": {
+        "leftHeight": {
+          "description": "Height of the top edge at the left edge of the rough opening.",
+          "$ref": "#/$defs/length"
+        },
+        "rightHeight": {
+          "description": "Height of the top edge at the right edge of the rough opening.",
+          "$ref": "#/$defs/length"
+        }
+      }
+    }
+  }
+}

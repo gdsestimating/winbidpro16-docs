@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.winbidpro.com/schemas/elevations/v1.json",
+  "format": "winbidpro-elevations",
+  "version": "1.0",
+  "units": "millimeters",
+  "elevations": [
+    {
+      "mark": "CW-1",
+      "description": "Curtain wall, level 2",
+      "width": 6000,
+      "height": 3600,
+      "panels": 4,
+      "intermediateHorizontals": 2
+    }
+  ]
+}
