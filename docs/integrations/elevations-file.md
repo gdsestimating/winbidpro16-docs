@@ -4,7 +4,7 @@ sidebar_position: 2
 description: The winbidpro-elevations JSON format for sending storefront and curtain wall elevations into WinBidPro.
 ---
 
-:::warning SUBJECT TO CHANGE
+:::warning[SUBJECT TO CHANGE]
 
 This format and this page are subject to change. We are experimenting with terminology such as **knee wall** and **bay**, instead of the traditional WinBidPro terms **bulkhead** and **panel**. We also think a better description of what WinBidPro draws is a **frame**, because an elevation encompasses more than what we render. We have not landed on exactly where we want to be.
 
