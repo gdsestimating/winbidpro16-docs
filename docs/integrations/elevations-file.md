@@ -4,6 +4,12 @@ sidebar_position: 2
 description: The winbidpro-elevations JSON format for sending storefront and curtain wall elevations into WinBidPro.
 ---
 
+:::warning SUBJECT TO CHANGE
+
+This format and this page are subject to change. We are experimenting with terminology such as **knee wall** and **bay**, instead of the traditional WinBidPro terms **bulkhead** and **panel**. We also think a better description of what WinBidPro draws is a **frame**, because an elevation encompasses more than what we render. We have not landed on exactly where we want to be.
+
+:::
+
 An elevations file is a JSON file that lists storefront and curtain wall elevations: their marks, quantities, rough openings, bays, horizontals, knee walls, and rakes. WinBidPro reads the file in the **Import Elevations from File** window and adds one elevation for each entry.
 
 This page is for makers of takeoff and estimating software who want to send elevations to WinBidPro. It is also for estimators who write a file by hand or check one before they import it.
