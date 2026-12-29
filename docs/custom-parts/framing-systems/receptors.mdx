@@ -1,0 +1,53 @@
+---
+title: Tips - Receptors
+sidebar_position: 5
+---
+
+`Receptor` is a catch-all term in WinBidPro for extrusions that are continuous, even when the head / sill are interrupted by the verticals. These are usually pieces that the head / sill extrusions slot into, effecting glass areas and vertical cuts.
+
+Common examples include sill flashing and can & stick systems.
+
+:::warning
+    Head / Sill Receptors are usually included in Head / Sill CAD details meaning they won't have details of their own.
+    
+    Remember to update the CAD detail in the Head / Sill when changing your receptors to keep your shop drawings accurate!
+:::
+
+---
+## End Caps / Dams
+
+Receptors have their own parts category for `End Caps` / `End Dams`. 
+
+Parts on this list are added for each length of the receptor.
+
+---
+
+## Properties
+
+* `Name`
+
+* `Profile` - The height of the tallest visible face.
+* `Vertical Deduct` - Amount to offset vertical extrusions when this receptor is applied. See examples below.
+    * `Is Sill Flashing` (Sill Receptor only) - Toggle to have the `Sill Offset` always match the `Vertical Deduct`, typical in modern Sill Flashing.
+* `Sill Offset` / `Head Offset` - Amount to offset the Head / Sill Extrusion when this receptor is applied. See examples below.
+* `End Dam Add` - Amount to add to each end when including End Dam thickness to the receptors' length.
+
+## Deduct & Offset Examples
+
+:::note
+
+### Example 1 - Sill Flashing (Modern)
+    <div class="mini-img"><img src="/screenshots/configuration/diag-flash-new.png"/></div>
+:::
+
+
+:::note
+### Example 2 - Sill Flashing (Older)
+    <div class="mini-img"><img src="/screenshots/configuration/diag-flash-old.png"/></div>
+:::
+
+
+:::note
+### Example 3 - Can / Stick Systems
+    <div class="mini-img"><img src="/screenshots/configuration/diag-can.png"/></div>
+:::
