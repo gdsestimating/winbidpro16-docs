@@ -11,7 +11,6 @@ This page is for makers of takeoff and estimating software who want to send elev
 The file carries shapes and quantities only. It does not name a framing system, finish, or labor ruleset. You pick those in WinBidPro after the file loads. Doors, glass types, and curved tops are not part of version 1.0.
 
 - JSON Schema: [https://docs.winbidpro.com/schemas/elevations/v1.json](https://docs.winbidpro.com/schemas/elevations/v1.json)
-- Schema reference: [Elevations File Schema](./elevations-file-schema.md), with every property, limit, and the rules WinBidPro checks when a file loads
 - Example files: [minimal.json](pathname:///schemas/elevations/examples/minimal.json), [storefront.json](pathname:///schemas/elevations/examples/storefront.json), [millimeters.json](pathname:///schemas/elevations/examples/millimeters.json)
 
 ## Quick start
@@ -441,7 +440,7 @@ If your elevations need one of these, [contact GDS support](https://www.gdsestim
 
 ## Schema and example files
 
-The JSON Schema for version 1 is at [https://docs.winbidpro.com/schemas/elevations/v1.json](https://docs.winbidpro.com/schemas/elevations/v1.json). It uses JSON Schema draft 2020-12. For every property and the rules WinBidPro checks beyond the schema, see [Elevations File Schema](./elevations-file-schema.md).
+The JSON Schema for version 1 is at [https://docs.winbidpro.com/schemas/elevations/v1.json](https://docs.winbidpro.com/schemas/elevations/v1.json). It uses JSON Schema draft 2020-12.
 
 Add this line right after the opening `{` of your file:
 
